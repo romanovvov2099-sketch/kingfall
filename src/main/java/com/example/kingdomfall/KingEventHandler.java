@@ -21,6 +21,12 @@ public class KingEventHandler {
     public static final String HAS_PANTS_TAG = "HasReceivedPants";
     public static final String KING_PANTS_NAME = "§6§lШтаны Короля";
 
+    public static ItemStack createKingPants() {
+        ItemStack pants = new ItemStack(Items.LEATHER_LEGGINGS);
+        pants.setHoverName(Component.literal(KING_PANTS_NAME));
+        return pants;
+    }
+
     public static boolean isKingPants(ItemStack stack) {
         return stack.is(Items.LEATHER_LEGGINGS)
                 && stack.hasCustomHoverName()

@@ -4,11 +4,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.saveddata.SavedData;
 
 public class WorldGenData extends SavedData {
-    private boolean chestGenerated = false;
+    private boolean pantsGiven = false;
 
     public static WorldGenData load(CompoundTag tag) {
         WorldGenData data = new WorldGenData();
-        data.chestGenerated = tag.getBoolean("ChestGenerated");
+        data.pantsGiven = tag.getBoolean("PantsGiven");
         return data;
     }
 
@@ -16,18 +16,18 @@ public class WorldGenData extends SavedData {
         return new WorldGenData();
     }
 
-    public boolean isChestGenerated() {
-        return chestGenerated;
+    public boolean isPantsGiven() {
+        return pantsGiven;
     }
 
-    public void setChestGenerated(boolean value) {
-        this.chestGenerated = value;
+    public void setPantsGiven(boolean value) {
+        this.pantsGiven = value;
         setDirty();
     }
 
     @Override
     public CompoundTag save(CompoundTag tag) {
-        tag.putBoolean("ChestGenerated", chestGenerated);
+        tag.putBoolean("PantsGiven", pantsGiven);
         return tag;
     }
 }
