@@ -2,6 +2,7 @@ package com.example.kingdomfall;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -77,7 +78,7 @@ public class KingEventHandler {
     }
 
     // Смерть Короля → Хардкор + смерть всех
-   @SubscribeEvent
+    @SubscribeEvent
     public void onLivingDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
@@ -88,6 +89,8 @@ public class KingEventHandler {
 
         // Устанавливаем максимальную сложность
         level.getServer().setDifficulty(Difficulty.HARD, true);
+
+        playKingDeathSound(level);
 
         // Убиваем всех и блокируем возрождение
         for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) {
@@ -102,6 +105,17 @@ public class KingEventHandler {
 
         KingDeathTracker.setKingDead(level, true);
         level.getServer().sendSystemMessage(Component.literal("§4☠ Король мёртв. Мир обречён."));
+    }
+
+    private void playKingDeathSound(ServerLevel level) {
+        for (ServerPlayer onlinePlayer : level.getServer().getPlayerList().getPlayers()) {
+            onlinePlayer.playNotifySound(
+                    ModSounds.KING_DEATH.get(),
+                    SoundSource.MASTER,
+                    1.0F,
+                    1.0F
+            );
+        }
     }
 
     // Восстановление данных при клонировании (смена измерения/смерть)

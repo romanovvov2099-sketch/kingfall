@@ -1,7 +1,9 @@
 package com.example.kingdomfall;
 
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
@@ -11,8 +13,8 @@ public class KingdomFall {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public KingdomFall() {
-        // FMLJavaModLoadingContext.get().getModEventBus() — УДАЛЕНО
-        // Все события регистрируются через MinecraftForge.EVENT_BUS
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModSounds.SOUND_EVENTS.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(new KingEventHandler());
         MinecraftForge.EVENT_BUS.register(new ServerEventHandler());

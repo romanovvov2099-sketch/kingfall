@@ -94,6 +94,15 @@ Forge-мод для Minecraft 1.20.1. Суть: один игрок станов
 1. `setDifficulty(HARD, true)` — не ванильный hardcore-мир, а максимальная сложность.
 2. Все остальные игроки: `kill()`, `SPECTATOR`, сброс respawn position.
 3. `KingDeathTracker.setKingDead(true)` + broadcast.
+4. Звук `king_death` проигрывается всем онлайн-игрокам через `playNotifySound`.
+
+### Звук смерти короля
+
+- Регистрация: `ModSounds.KING_DEATH` → `assets/kingdomfall/sounds.json`
+- Файл: `assets/kingdomfall/sounds/king_death.ogg` (Minecraft поддерживает только OGG Vorbis)
+- Исходник: `assets/kingdomfall/sounds/king_death.mp3` — перед сборкой конвертировать в `.ogg`, например:
+  `ffmpeg -i king_death.mp3 -c:a libvorbis -q:a 4 king_death.ogg`
+- Воспроизведение: `KingEventHandler.playKingDeathSound()` — всем игрокам на сервере при смерти короля
 
 ### Блокировка возрождения (`ServerEventHandler.onPlayerRespawn`)
 
