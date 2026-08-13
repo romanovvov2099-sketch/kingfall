@@ -3,6 +3,7 @@ package com.example.kingdomfall;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
@@ -11,7 +12,9 @@ public class KingdomFall {
     public static final String MOD_ID = "kingdomfall";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public KingdomFall(IEventBus modEventBus) {
+    @SuppressWarnings("removal")
+    public KingdomFall() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModSounds.SOUND_EVENTS.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(new KingEventHandler());

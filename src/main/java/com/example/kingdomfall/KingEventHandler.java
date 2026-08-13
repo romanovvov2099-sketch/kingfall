@@ -2,6 +2,7 @@ package com.example.kingdomfall;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +21,8 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameType;
 
 public class KingEventHandler {
+
+    private static final int KING_DEATH_DELAY_TICKS = 100; // 5 секунд при 20 TPS
 
     public static final String IS_KING_TAG = "IsKing";
     public static final String HAS_PANTS_TAG = "HasReceivedPants";
@@ -89,25 +92,39 @@ public class KingEventHandler {
         if (!tag.getBoolean(IS_KING_TAG)) return;
 
         ServerLevel level = player.serverLevel();
+        MinecraftServer server = level.getServer();
+        ServerLevel overworld = server.overworld();
 
-        // Устанавливаем максимальную сложность
-        level.getServer().setDifficulty(Difficulty.HARD, true);
+        if (KingDeathTracker.isKingDead(overworld)) return;
 
-        playKingDeathSound(level.getServer());
+        playKingDeathSound(server);
+        server.sendSystemMessage(Component.literal("§4☠ Король мёртв..."));
 
-        // Убиваем всех и блокируем возрождение
-        for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) {
-            if (p != player) {
-                p.kill();
+        server.tell(new TickTask(server.getTickCount() + KING_DEATH_DELAY_TICKS, () ->
+                finalizeKingDeath(server, level)
+        ));
+    }
+
+    private void finalizeKingDeath(MinecraftServer server, ServerLevel deathLevel) {
+        if (KingDeathTracker.isKingDead(server.overworld())) return;
+
+        server.setDifficulty(Difficulty.HARD, true);
+
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (p.getPersistentData().getBoolean(IS_KING_TAG)) {
                 p.setGameMode(GameType.SPECTATOR);
-                // Сбрасываем точку спавна — игрок не сможет возродиться даже через команды
-                p.setRespawnPosition(level.dimension(), null, 0, false, false);
-                p.sendSystemMessage(Component.literal("§4§lКОРОЛЬ ПАЛ! Возрождение невозможно."));
+                p.setRespawnPosition(deathLevel.dimension(), null, 0, false, false);
+                continue;
             }
+
+            p.kill();
+            p.setGameMode(GameType.SPECTATOR);
+            p.setRespawnPosition(deathLevel.dimension(), null, 0, false, false);
+            p.sendSystemMessage(Component.literal("§4§lКОРОЛЬ ПАЛ! Возрождение невозможно."));
         }
 
-        KingDeathTracker.setKingDead(level, true);
-        level.getServer().sendSystemMessage(Component.literal("§4☠ Король мёртв. Мир обречён."));
+        KingDeathTracker.setKingDead(deathLevel, true);
+        server.sendSystemMessage(Component.literal("§4☠ Король мёртв. Мир обречён."));
     }
 
     private void playKingDeathSound(MinecraftServer server) {

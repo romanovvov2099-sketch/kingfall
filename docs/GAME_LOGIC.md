@@ -91,10 +91,11 @@ Forge-мод для Minecraft 1.20.1. Суть: один игрок станов
 
 Если умерший — `ServerPlayer` с `IsKing = true`:
 
-1. `setDifficulty(HARD, true)` — не ванильный hardcore-мир, а максимальная сложность.
-2. Все остальные игроки: `kill()`, `SPECTATOR`, сброс respawn position.
-3. `KingDeathTracker.setKingDead(true)` + broadcast.
-4. Звук `king_death` проигрывается всем онлайн-игрокам через `playNotifySound`.
+1. Сразу: звук `king_death` всем онлайн-игрокам + сообщение «Король мёртв...».
+2. **Пауза 5 секунд** (100 тиков).
+3. Затем: `setDifficulty(HARD)`, убийство остальных, SPECTATOR, `KingDeathTracker`, финальное сообщение.
+
+Король (если успел возродиться за 5 сек) переводится в SPECTATOR без повторного `kill()`.
 
 ### Звук смерти короля
 
