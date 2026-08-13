@@ -1,5 +1,8 @@
 package com.example.kingdomfall;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -90,7 +93,7 @@ public class KingEventHandler {
         // Устанавливаем максимальную сложность
         level.getServer().setDifficulty(Difficulty.HARD, true);
 
-        playKingDeathSound(level);
+        playKingDeathSound(level.getServer());
 
         // Убиваем всех и блокируем возрождение
         for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) {
@@ -107,15 +110,24 @@ public class KingEventHandler {
         level.getServer().sendSystemMessage(Component.literal("§4☠ Король мёртв. Мир обречён."));
     }
 
-    private void playKingDeathSound(ServerLevel level) {
-        for (ServerPlayer onlinePlayer : level.getServer().getPlayerList().getPlayers()) {
-            onlinePlayer.playNotifySound(
-                    ModSounds.KING_DEATH.get(),
-                    SoundSource.MASTER,
-                    1.0F,
-                    1.0F
-            );
-        }
+    private void playKingDeathSound(MinecraftServer server) {
+        // Откладываем на следующий тик: во время LivingDeathEvent пакет звука может не дойти до клиента
+        server.execute(() -> {
+            var sound = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.KING_DEATH.get());
+            for (ServerPlayer onlinePlayer : server.getPlayerList().getPlayers()) {
+                onlinePlayer.connection.send(new ClientboundSoundPacket(
+                        sound,
+                        SoundSource.MUSIC,
+                        onlinePlayer.getX(),
+                        onlinePlayer.getY(),
+                        onlinePlayer.getZ(),
+                        1.0F,
+                        1.0F,
+                        server.overworld().getRandom().nextLong()
+                ));
+            }
+            KingdomFall.LOGGER.info("King death sound sent to {} players", server.getPlayerList().getPlayerCount());
+        });
     }
 
     // Восстановление данных при клонировании (смена измерения/смерть)

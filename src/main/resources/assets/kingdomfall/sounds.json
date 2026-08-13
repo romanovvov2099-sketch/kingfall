@@ -1,10 +1,7 @@
 {
   "king_death": {
     "sounds": [
-      {
-        "name": "king_death",
-        "stream": true
-      }
+      "king_death"
     ]
   }
 }

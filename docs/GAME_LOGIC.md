@@ -102,7 +102,8 @@ Forge-мод для Minecraft 1.20.1. Суть: один игрок станов
 - Файл: `assets/kingdomfall/sounds/king_death.ogg` (Minecraft поддерживает только OGG Vorbis)
 - Исходник: `assets/kingdomfall/sounds/king_death.mp3` — перед сборкой конвертировать в `.ogg`, например:
   `ffmpeg -i king_death.mp3 -c:a libvorbis -q:a 4 king_death.ogg`
-- Воспроизведение: `KingEventHandler.playKingDeathSound()` — всем игрокам на сервере при смерти короля
+- Воспроизведение: `KingEventHandler.playKingDeathSound()` — всем игрокам на сервере при смерти короля (на следующем тике, категория `MUSIC`)
+- **Клиент обязан иметь мод** с тем же jar — иначе `kingdomfall:king_death` неизвестен клиенту и звук не проиграется
 
 ### Блокировка возрождения (`ServerEventHandler.onPlayerRespawn`)
 

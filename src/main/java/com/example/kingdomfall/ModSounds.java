@@ -13,7 +13,7 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> KING_DEATH = register("king_death");
 
     private static RegistryObject<SoundEvent> register(String name) {
-        ResourceLocation id = new ResourceLocation(KingdomFall.MOD_ID, name);
+        ResourceLocation id = ResourceLocation.tryBuild(KingdomFall.MOD_ID, name);
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(id));
     }
 }
