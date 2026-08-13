@@ -23,9 +23,9 @@ public class WorldGenHandler {
 
         if (data.isChestGenerated()) return;
 
-        // Находим безопасную позицию на поверхности рядом со спавном
+        // Находим безопасную позицию на поверхности в 3 блоках от спавна
         BlockPos spawnPos = level.getSharedSpawnPos();
-        BlockPos chestPos = findSafeSurfacePos(level, spawnPos.offset(5, 0, 5));
+        BlockPos chestPos = findSafeSurfacePos(level, spawnPos.offset(3, 0, 0));
 
         // Ставим сундук
         level.setBlock(chestPos, Blocks.CHEST.defaultBlockState(), 3);
