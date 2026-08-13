@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="kingdomfall"
+version="1.0.0"
+displayName="Kingdom Fall"
+authors="YourName"
+description='''Мод с королём в кожаных штанах.'''
