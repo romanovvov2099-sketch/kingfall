@@ -101,6 +101,7 @@ Forge-мод для Minecraft 1.20.1. Суть: один игрок станов
 
 - Регистрация: `ModSounds.KING_DEATH` → `assets/kingdomfall/sounds.json`
 - Файл: `assets/kingdomfall/sounds/king_death.ogg` (Minecraft поддерживает только OGG Vorbis)
+- В `sounds.json` указывается **без расширения**, но **с namespace**: `"kingdomfall:king_death"` (иначе игра ищет `minecraft:sounds/king_death.ogg`)
 - Исходник: `assets/kingdomfall/sounds/king_death.mp3` — перед сборкой конвертировать в `.ogg`, например:
   `ffmpeg -i king_death.mp3 -c:a libvorbis -q:a 4 king_death.ogg`
 - Воспроизведение: `KingEventHandler.playKingDeathSound()` — всем игрокам на сервере при смерти короля (на следующем тике, категория `MUSIC`)
