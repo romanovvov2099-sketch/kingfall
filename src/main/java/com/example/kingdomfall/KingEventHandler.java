@@ -21,25 +21,43 @@ public class KingEventHandler {
     public static final String HAS_PANTS_TAG = "HasReceivedPants";
     public static final String KING_PANTS_NAME = "§6§lШтаны Короля";
 
-    // Проверка статуса короля и взрыв при снятии
+    public static boolean isKingPants(ItemStack stack) {
+        return stack.is(Items.LEATHER_LEGGINGS)
+                && stack.hasCustomHoverName()
+                && stack.getHoverName().getString().equals(KING_PANTS_NAME);
+    }
+
+    // Коронация при надевании, проверка статуса короля и взрыв при снятии
     @SubscribeEvent
     public void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (!(event.player instanceof ServerPlayer player) || event.phase == TickEvent.Phase.END) return;
 
         CompoundTag tag = player.getPersistentData();
         boolean isKing = tag.getBoolean(IS_KING_TAG);
-
-        if (!isKing) return;
-
         ItemStack legs = player.getItemBySlot(EquipmentSlot.LEGS);
-        boolean hasValidPants = legs.is(Items.LEATHER_LEGGINGS) 
-                && legs.hasCustomHoverName() 
-                && legs.getHoverName().getString().equals(KING_PANTS_NAME);
+        boolean hasValidPants = isKingPants(legs);
+
+        if (!isKing) {
+            if (hasValidPants) {
+                crownPlayer(player);
+            }
+            return;
+        }
 
         // Если король без штанов или штаны не те — ВЗРЫВ
         if (!hasValidPants) {
             explodeKing(player);
         }
+    }
+
+    private void crownPlayer(ServerPlayer player) {
+        CompoundTag tag = player.getPersistentData();
+        tag.putBoolean(IS_KING_TAG, true);
+        tag.putBoolean(HAS_PANTS_TAG, true);
+
+        player.serverLevel().getServer().sendSystemMessage(
+                Component.literal("§6§l" + player.getName().getString() + " стал Королём! Штаны нельзя снимать!")
+        );
     }
 
     private void explodeKing(ServerPlayer player) {
