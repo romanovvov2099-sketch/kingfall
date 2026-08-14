@@ -16,7 +16,9 @@ public class KingdomFall {
     public KingdomFall() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModSounds.SOUND_EVENTS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
 
+        // Регистрируем серверные события
         MinecraftForge.EVENT_BUS.register(new KingEventHandler());
         MinecraftForge.EVENT_BUS.register(new ServerEventHandler());
         MinecraftForge.EVENT_BUS.register(new WorldGenHandler());

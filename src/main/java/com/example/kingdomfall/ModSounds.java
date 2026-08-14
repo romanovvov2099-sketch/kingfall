@@ -11,6 +11,8 @@ public class ModSounds {
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, KingdomFall.MOD_ID);
 
     public static final RegistryObject<SoundEvent> KING_DEATH = register("king_death");
+    public static final RegistryObject<SoundEvent> KING_PANTS_ON = register("king_pants_on");
+    public static final RegistryObject<SoundEvent> PANTS_DAMAGE = register("pants_damage");
 
     private static RegistryObject<SoundEvent> register(String name) {
         ResourceLocation id = ResourceLocation.tryBuild(KingdomFall.MOD_ID, name);

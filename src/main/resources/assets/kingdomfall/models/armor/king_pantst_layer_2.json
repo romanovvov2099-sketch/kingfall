@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:entity/armor/leather_layer_2",
+  "textures": {
+    "layer2": "kingdomfall:models/armor/king_pantst_layer_2"
+  }
+}

@@ -3,5 +3,17 @@
     "sounds": [
       "kingdomfall:king_death"
     ]
+  },
+
+  "king_pants_on": {
+    "sounds": [
+      "kingdomfall:king_pants_on"
+    ]
+  },
+
+   "pants_damage": {
+    "sounds": [
+      "kingdomfall:pants_damage"
+    ]
   }
 }
